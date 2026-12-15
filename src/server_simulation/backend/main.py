@@ -10,3 +10,13 @@ async def lifespan(app: FastAPI):
     await pool.open()
     yield
     await pool.close()
+
+app = FastAPI(title="KV Simulator API", lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
